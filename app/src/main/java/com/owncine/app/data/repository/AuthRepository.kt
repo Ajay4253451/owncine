@@ -9,23 +9,16 @@ class AuthRepository(
     private val auth: FirebaseAuth = FirebaseAuth.getInstance()
 
 ) {
-
     val currentUser: FirebaseUser?
         get() = auth.currentUser
 
-    suspend fun signUp(
-        email: String,
-        password: String
-    ): FirebaseUser {
+    suspend fun signUp(email: String,password: String):FirebaseUser {
         return auth.createUserWithEmailAndPassword(email, password)
             .await()
             .user ?: throw Exception("Signup failed")
     }
 
-    suspend fun login(
-        email: String,
-        password: String
-    ): FirebaseUser {
+    suspend fun login(email: String,password: String):FirebaseUser {
         return auth.signInWithEmailAndPassword(email, password)
             .await()
             .user ?: throw Exception("Login failed")

@@ -43,7 +43,7 @@ fun AuthScreen(onAuthSuccess: ()-> Unit = {}) {
         modifier = Modifier
             .fillMaxSize()
             .background(Navy)
-            .padding(24.dp),
+            .padding(top = 20.dp, start = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -188,3 +188,4 @@ fun AuthScreen(onAuthSuccess: ()-> Unit = {}) {
         }
     }
 }
+
